@@ -45,7 +45,6 @@ public class ScreenTexture : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("In Update");
         UpdateTexture(vnctest?.client?.Framebuffer?.GetPixels());
     }
 
@@ -62,7 +61,6 @@ public class ScreenTexture : MonoBehaviour
             }
         }
         Texture.Apply();
-        Debug.Log("Updated");
     }
 
     private Color DecodePixel(int pixel)

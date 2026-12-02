@@ -525,6 +525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ca1edad60f122553a574d78b42b7743, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VNCTest
+  keyboardInput: {fileID: 1968732211930096940, guid: b00e775009a83e341ab05b2dc3b32615, type: 3}
 --- !u!4 &1233714718
 Transform:
   m_ObjectHideFlags: 0
