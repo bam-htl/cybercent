@@ -1,0 +1,2121 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Lemutec.RemoteViewing</name>
+    </assembly>
+    <members>
+        <member name="T:RemoteViewing.Utility.PollingSynchronizationContext">
+            <summary>
+            A synchronization context that can be used if you want to handle events by polling.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Utility.PollingSynchronizationContext.CheckEvents(System.Int32)">
+            <summary>
+            Dequeues and runs an action, if one is queued.
+            </summary>
+            <param name="timeout">The number of milliseconds to wait for an action to run.</param>
+            <returns><c>true</c> if an action ran.</returns>
+        </member>
+        <member name="M:RemoteViewing.Utility.PollingSynchronizationContext.Post(System.Action)">
+            <summary>
+            Post an action to run when <see cref="M:RemoteViewing.Utility.PollingSynchronizationContext.CheckEvents(System.Int32)"/> is called.
+            This will not block.
+            </summary>
+            <param name="action">The action to run.</param>
+        </member>
+        <member name="M:RemoteViewing.Utility.PollingSynchronizationContext.Post(System.Threading.SendOrPostCallback,System.Object)">
+            <summary>
+            Posts an action to run when <see cref="M:RemoteViewing.Utility.PollingSynchronizationContext.CheckEvents(System.Int32)"/> is called.
+            This will not block.
+            </summary>
+            <param name="d">The callback.</param>
+            <param name="state">State to pass to the callback.</param>
+        </member>
+        <member name="M:RemoteViewing.Utility.PollingSynchronizationContext.Send(System.Threading.SendOrPostCallback,System.Object)">
+            <summary>
+            Sends an action to run when <see cref="M:RemoteViewing.Utility.PollingSynchronizationContext.CheckEvents(System.Int32)"/> is called.
+            This will block until then. This will lock up if you call it from the same thread you use for
+            checking events.
+            </summary>
+            <param name="d">The callback.</param>
+            <param name="state">State to pass to the callback.</param>
+        </member>
+        <member name="T:RemoteViewing.Utility.SynchronizedCall">
+            <summary>
+            Marshals a single call from one thread to another.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Utility.SynchronizedCall.#ctor(System.Threading.SendOrPostCallback,System.Object)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Utility.SynchronizedCall"/> class.
+            </summary>
+            <param name="callback">The call to marshal.</param>
+            <param name="state">The state to provide to the call. <c>null</c> is fine if you don't need to include any state.</param>
+        </member>
+        <member name="M:RemoteViewing.Utility.SynchronizedCall.Run">
+            <summary>
+            Runs the call in the current thread, and marshals the exception back if one occurs.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Utility.SynchronizedCall.Wait">
+            <summary>
+            Waits for <see cref="M:RemoteViewing.Utility.SynchronizedCall.Run"/> to complete.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Utility.ZLib.deflate_state">
+            <summary>
+            NOTE: Make sure deflate_state is never in movable memory (GC heap, etc.).
+                  See dyn_ltree implementation for why. We use ZALLOC currently.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.AuthenticationMethod">
+            <summary>
+            Supported authentication methods.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.AuthenticationMethod.None">
+            <summary>
+            No authentication is performed.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.AuthenticationMethod.Password">
+            <summary>
+            A password is used.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.FramebufferChangedEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.VncClient.FramebufferChanged"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.FramebufferChangedEventArgs.#ctor(System.Collections.Generic.IEnumerable{RemoteViewing.Vnc.VncRectangle})">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.FramebufferChangedEventArgs"/> class.
+            </summary>
+            <param name="rectangles">The bounding rectangles of the changed regions.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.FramebufferChangedEventArgs.GetRectangle(System.Int32)">
+            <summary>
+            Gets one of the changed regions.
+            </summary>
+            <param name="index">The index of the changed region. The first region has an index of 0.</param>
+            <returns>A rectangle describing the changed region.</returns>
+        </member>
+        <member name="P:RemoteViewing.Vnc.FramebufferChangedEventArgs.RectangleCount">
+            <summary>
+            The number of changed regions.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.IVncFramebufferSource">
+            <summary>
+            Provides a framebuffer.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.IVncFramebufferSource.Capture">
+            <summary>
+            Called when a framebuffer update is needed.
+            You can use this opportunity to switch framebuffers if desired.
+            </summary>
+            <returns>A framebuffer.</returns>
+        </member>
+        <member name="T:RemoteViewing.Vnc.KeyChangedEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.Server.VncServerSession.KeyChanged"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.KeyChangedEventArgs.#ctor(System.Int32,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.PointerChangedEventArgs"/> class.
+            </summary>
+            <param name="keysym">The X11 keysym of the key. For many keys this is the ASCII value.</param>
+            <param name="pressed"><c>true</c> for a key press event, or <c>false</c> for a key release event.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.KeyChangedEventArgs.Keysym">
+            <summary>
+            The X11 keysym of the key. For many keys this is the ASCII value.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.KeyChangedEventArgs.Pressed">
+            <summary>
+            <c>true</c> for a key press event, or <c>false</c> for a key release event.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.KeySym">
+            <summary>
+            <para>
+              keysym codes are 29-bit integer values identify characters or
+              functions associated with each key (e.g., via the visible
+              engraving) of a keyboard layout.
+            </para>
+            <para>
+              For most ordinary keys, the keysym is the same as the corresponding
+              ASCII value.
+            </para>
+            <para>
+              Modern versions of the X Window System handle keysyms for Unicode
+              characters, consisting of the Unicode character with the hex
+              1000000 bit set.
+            </para>
+            </summary>
+            <seealso href="https://cgit.freedesktop.org/xorg/proto/x11proto/tree/keysymdef.h"/>
+            <seealso href="https://tools.ietf.org/pdf/rfc6143.pdf"/>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.VoidSymbol">
+            <summary>
+            The void symbol.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Backspace">
+            <summary>
+            Back space key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Tab">
+            <summary>
+            The tab key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.LineFeed">
+            <summary>
+            The line feed key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Clear">
+            <summary>
+            The clear key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Return">
+            <summary>
+            The return (enter) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Pause">
+            <summary>
+            The pause key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ScrollLock">
+            <summary>
+            The scroll lock key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.SysReq">
+            <summary>
+            The Sys Req key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Escape">
+            <summary>
+            The escape key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Delete">
+            <summary>
+            The delete key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Home">
+            <summary>
+            The home key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Left">
+            <summary>
+            The left arrow key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Up">
+            <summary>
+            The up arrow key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Right">
+            <summary>
+            The right arrow key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Down">
+            <summary>
+            The down key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Prior">
+            <summary>
+            The previous key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.PageUp">
+            <summary>
+            The page up key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Next">
+            <summary>
+            The next key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.PageDown">
+            <summary>
+            The page down key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.End">
+            <summary>
+            The end key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Begin">
+            <summary>
+            The begin key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Select">
+            <summary>
+            The select key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Print">
+            <summary>
+            The print screen key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Execute">
+            <summary>
+            The execute key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Insert">
+            <summary>
+            The insert key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Undo">
+            <summary>
+            The undo key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Redo">
+            <summary>
+            The redo key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Menu">
+            <summary>
+            The menu key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Find">
+            <summary>
+            The find key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Cancel">
+            <summary>
+            The cancel key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Help">
+            <summary>
+            The help key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Break">
+            <summary>
+            The break key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ModeSwitch">
+            <summary>
+            The switch key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Num_Lock">
+            <summary>
+            The num lock key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadSpace">
+            <summary>
+            The space key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadTab">
+            <summary>
+            The tab key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadEnter">
+            <summary>
+            The enter key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadF1">
+            <summary>
+            The F1 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadF2">
+            <summary>
+            The F2 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadF3">
+            <summary>
+            The F3 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadF4">
+            <summary>
+            The F4 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadHome">
+            <summary>
+            The home key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadLeft">
+            <summary>
+            The left key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadUp">
+            <summary>
+            The up key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadRight">
+            <summary>
+            The right key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadDown">
+            <summary>
+            The down key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadPrior">
+            <summary>
+            The prior key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadPageUp">
+            <summary>
+            The up key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadNext">
+            <summary>
+            The next key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadPageDown">
+            <summary>
+            The page down key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadEnd">
+            <summary>
+            The end key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadBegin">
+            <summary>
+            The begin key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadInsert">
+            <summary>
+            The insert key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadDelete">
+            <summary>
+            The delete key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadEqual">
+            <summary>
+            The equals key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadMultiply">
+            <summary>
+            The multiply key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadAdd">
+            <summary>
+            The addition key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadSeparator">
+            <summary>
+            The separator key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadSubtract">
+            <summary>
+            The substract key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadDecimal">
+            <summary>
+            The decimal divider key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPadDivide">
+            <summary>
+            The divide key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad0">
+            <summary>
+            The 0 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad1">
+            <summary>
+            The 1 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad2">
+            <summary>
+            The 2 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad3">
+            <summary>
+            The 3 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad4">
+            <summary>
+            The 4 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad5">
+            <summary>
+            The 5 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad6">
+            <summary>
+            The 6 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad7">
+            <summary>
+            The 7 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad8">
+            <summary>
+            The 8 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumPad9">
+            <summary>
+            The 9 key on the numeric keypad.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F1">
+            <summary>
+            The F1 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F2">
+            <summary>
+            The F2 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F3">
+            <summary>
+            The F3 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F4">
+            <summary>
+            The F4 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F5">
+            <summary>
+            The F5 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F6">
+            <summary>
+            The F6 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F7">
+            <summary>
+            The F7 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F8">
+            <summary>
+            The F8 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F9">
+            <summary>
+            The F9 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F10">
+            <summary>
+            The F10 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F11">
+            <summary>
+            The F11 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F12">
+            <summary>
+            The F12 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F13">
+            <summary>
+            The F13 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F14">
+            <summary>
+            The F14 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F15">
+            <summary>
+            The F15 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F16">
+            <summary>
+            The F16 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F17">
+            <summary>
+            The F17 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F18">
+            <summary>
+            The F18 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F19">
+            <summary>
+            The F19 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F20">
+            <summary>
+            The F20 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F21">
+            <summary>
+            The F21 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F22">
+            <summary>
+            The F22 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F23">
+            <summary>
+            The F23 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F24">
+            <summary>
+            The F24 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ShiftLeft">
+            <summary>
+            The left shift key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ShiftRight">
+            <summary>
+            The right shift key
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ControlLeft">
+            <summary>
+            The left control key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ControlRight">
+            <summary>
+            The right control key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.CapsLock">
+            <summary>
+            The caps lock key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ShiftLock">
+            <summary>
+            The shift lock key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.MetaLeft">
+            <summary>
+            The left meta key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.MetaRight">
+            <summary>
+            The right meta key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.AltLeft">
+            <summary>
+            The left alt key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.AltRight">
+            <summary>
+            The right alt key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.SuperLeft">
+            <summary>
+            The left super key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.SuperRight">
+            <summary>
+            The right super key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.HyperLeft">
+            <summary>
+            The left hyper key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.HyperRight">
+            <summary>
+            The right hyper key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Space">
+            <summary>
+            The space key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Exclamation">
+            <summary>
+            The exclamation mark (!) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Quote">
+            <summary>
+            The double quotation (") key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.NumberSign">
+            <summary>
+            The number sign (#) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Dollar">
+            <summary>
+            The dollar sign ($) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Percent">
+            <summary>
+            The precent sign (%) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Ampersand">
+            <summary>
+            The ampersand (&amp;) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Apostrophe">
+            <summary>
+            The apostrophe (') key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ParenthesisLeft">
+            <summary>
+            The left parenthesis (() key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.ParenthesisRight">
+            <summary>
+            The right parenthesis ()) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Asterisk">
+            <summary>
+            The aserisk (*) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Plus">
+            <summary>
+            The plus (+) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Comma">
+            <summary>
+            The comma (,) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Minus">
+            <summary>
+            The minus sign key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Period">
+            <summary>
+            The full stop (.) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Slash">
+            <summary>
+            The slash (/) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D0">
+            <summary>
+            The 0 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D1">
+            <summary>
+            The 1 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D2">
+            <summary>
+            The 2 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D3">
+            <summary>
+            The 3 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D4">
+            <summary>
+            The 4 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D5">
+            <summary>
+            The 5 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D6">
+            <summary>
+            The 6 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D7">
+            <summary>
+            The 7 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D8">
+            <summary>
+            The 8 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D9">
+            <summary>
+            The 9 key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Colon">
+            <summary>
+            The colon (:) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Semicolon">
+            <summary>
+            The semicolon (;) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Less">
+            <summary>
+            The less than (&lt;) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Equal">
+            <summary>
+            The equals (=) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Greater">
+            <summary>
+            The greather than (&gt;) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Question">
+            <summary>
+            The question mark (?) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.At">
+            <summary>
+            The at (@) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.A">
+            <summary>
+            The capital letter A key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.B">
+            <summary>
+            The capital letter B key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.C">
+            <summary>
+            The capital letter C key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.D">
+            <summary>
+            The capital letter D key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.E">
+            <summary>
+            The capital letter E key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.F">
+            <summary>
+            The capital letter F key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.G">
+            <summary>
+            The capital letter G key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.H">
+            <summary>
+            The capital letter H key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.I">
+            <summary>
+            The capital letter I key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.J">
+            <summary>
+            The capital letter J key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.K">
+            <summary>
+            The capital letter K key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.L">
+            <summary>
+            The capital letter L key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.M">
+            <summary>
+            The capital letter M key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.N">
+            <summary>
+            The capital letter N key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.O">
+            <summary>
+            The capital letter O key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.P">
+            <summary>
+            The capital letter P key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Q">
+            <summary>
+            The capital letter Q key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.R">
+            <summary>
+            The capital letter R key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.S">
+            <summary>
+            The capital letter S key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.T">
+            <summary>
+            The capital letter T key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.U">
+            <summary>
+            The capital letter U key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.V">
+            <summary>
+            The capital letter V key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.W">
+            <summary>
+            The capital letter W key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.X">
+            <summary>
+            The capital letter X key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Y">
+            <summary>
+            The capital letter Y key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Z">
+            <summary>
+            The capital letter Z key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.BracketLeft">
+            <summary>
+            The left square bracket ([) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Backslash">
+            <summary>
+            The backslash (\) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Bracketright">
+            <summary>
+            The right square bracket (]) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.AsciiCircum">
+            <summary>
+            The cirumflex accent (^) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Underscore">
+            <summary>
+            The underscore (_) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Grave">
+            <summary>
+            The grave accent (`) sign.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.a">
+            <summary>
+            The small letter a key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.b">
+            <summary>
+            The small letter b key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.c">
+            <summary>
+            The small letter c key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.d">
+            <summary>
+            The small letter d key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.e">
+            <summary>
+            The small letter e key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.f">
+            <summary>
+            The small letter f key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.g">
+            <summary>
+            The small letter g key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.h">
+            <summary>
+            The small letter h key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.i">
+            <summary>
+            The small letter i key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.j">
+            <summary>
+            The small letter j key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.k">
+            <summary>
+            The small letter k key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.l">
+            <summary>
+            The small letter l key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.m">
+            <summary>
+            The small letter m key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.n">
+            <summary>
+            The small letter n key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.o">
+            <summary>
+            The small letter o key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.p">
+            <summary>
+            The small letter p key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.q">
+            <summary>
+            The small letter q key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.r">
+            <summary>
+            The small letter r key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.s">
+            <summary>
+            The small letter s key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.t">
+            <summary>
+            The small letter t key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.u">
+            <summary>
+            The small letter u key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.v">
+            <summary>
+            The small letter v key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.w">
+            <summary>
+            The small letter w key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.x">
+            <summary>
+            The small letter x key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.y">
+            <summary>
+            The small letter y key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.z">
+            <summary>
+            The small letter z key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.BraceLeft">
+            <summary>
+            The left curly bracket ({) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.Bar">
+            <summary>
+            The vertical bar (|) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.BraceRight">
+            <summary>
+            The right curly bracket (}) key.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.KeySym.AsciiTilde">
+            <summary>
+            The tilde (~) key.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.PointerChangedEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.Server.VncServerSession.PointerChanged"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.PointerChangedEventArgs.#ctor(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.PointerChangedEventArgs"/> class.
+            </summary>
+            <param name="x">The X coordinate of the mouse.</param>
+            <param name="y">The Y coordinate of the mouse.</param>
+            <param name="pressedButtons">
+                A bit mask of pressed mouse buttons, in X11 convention: 1 is left, 2 is middle, and 4 is right.
+                Mouse wheel scrolling is treated as a button event: 8 for up and 16 for down.
+            </param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.PointerChangedEventArgs.X">
+            <summary>
+            The X coordinate of the mouse.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.PointerChangedEventArgs.Y">
+            <summary>
+            The Y coordinate of the mouse.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.PointerChangedEventArgs.PressedButtons">
+            <summary>
+            A bit mask of pressed mouse buttons, in X11 convention: 1 is left, 2 is middle, and 4 is right.
+            Mouse wheel scrolling is treated as a button event: 8 for up and 16 for down.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.ReconnectingEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.VncClient.Reconnecting"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.ReconnectingEventArgs.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.ReconnectingEventArgs"/> class.
+            </summary>
+            <param name="attemptNumber">The current reconnection attempt number.</param>
+            <param name="maxAttempts">The maximum number of reconnection attempts, or -1 for unlimited.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.ReconnectingEventArgs.AttemptNumber">
+            <summary>
+            Gets the current reconnection attempt number (1-based).
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.ReconnectingEventArgs.MaxAttempts">
+            <summary>
+            Gets the maximum number of reconnection attempts, or -1 for unlimited.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.ReconnectingEventArgs.Cancel">
+            <summary>
+            Gets or sets a value indicating whether the reconnection attempt should be cancelled.
+            Set this to <c>true</c> to stop the reconnection process.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.RemoteClipboardChangedEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.VncClient.RemoteClipboardChanged"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.RemoteClipboardChangedEventArgs.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.RemoteClipboardChangedEventArgs"/> class.
+            </summary>
+            <param name="contents">The contents of the remote clipboard.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.RemoteClipboardChangedEventArgs.Contents">
+            <summary>
+            The contents of the remote clipboard.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.CreatingDesktopEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.Server.VncServerSession.CreatingDesktop"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.CreatingDesktopEventArgs.#ctor(System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.Server.CreatingDesktopEventArgs"/> class.
+            </summary>
+            <param name="shareDesktop">
+                <c>true</c> if the client will share the desktop with other currently-connected clients.
+                <c>false</c> if the client is asking for exclusive access to the desktop.
+            </param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.CreatingDesktopEventArgs.ShareDesktop">
+            <summary>
+            <c>true</c> if the client will share the desktop with other currently-connected clients.
+            <c>false</c> if the client is asking for exclusive access to the desktop.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.FramebufferUpdateRequest">
+            <summary>
+            Stores information about an update request from the client.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.FramebufferUpdateRequest.#ctor(System.Boolean,RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.Server.FramebufferUpdateRequest"/> class.
+            </summary>
+            <param name="incremental">Whether an incremental update is desired.</param>
+            <param name="region">The region to update.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.FramebufferUpdateRequest.Incremental">
+            <summary>
+            Whether an incremental update is desired.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.FramebufferUpdateRequest.Region">
+            <summary>
+            The region to update.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.FramebufferUpdatingEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdating"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.FramebufferUpdatingEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.Server.FramebufferUpdatingEventArgs"/> class.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.FramebufferUpdatingEventArgs.SentChanges">
+            <summary>
+            Set this to <c>true</c> if you send an update in response to this event.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs">
+            <summary>
+            Provides data for the <see cref="E:RemoteViewing.Vnc.Server.VncServerSession.PasswordProvided"/> event.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs.#ctor(System.Byte[],System.Byte[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs"/> class.
+            </summary>
+            <param name="challenge">The VNC the server sent.</param>
+            <param name="response">The bytes of the response from the client.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs.Accept">
+            <summary>
+            Successfully authenticates the client.
+            </summary>
+            <returns>Always <c>true</c>.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs.Accept(System.Byte[])">
+            <summary>
+            Authenticates the client, if the password bytes match.
+            </summary>
+            <param name="password">The bytes of the password.</param>
+            <returns><c>true</c> if authentication succeeded.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs.Accept(System.Char[])">
+            <summary>
+            Authenticates the client, if the password characters match.
+            </summary>
+            <param name="password">The characters of the password.</param>
+            <returns><c>true</c> if authentication succeeded.</returns>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.PasswordProvidedEventArgs.IsAuthenticated">
+            <summary>
+            <c>true</c> if the client has successfully authenticated.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.VncServerSession">
+            <summary>
+            Serves a VNC client with framebuffer information and receives keyboard and mouse interactions.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.PasswordProvided">
+            <summary>
+            Occurs when the VNC client provides a password.
+            Respond to this event by accepting or rejecting the password.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.CreatingDesktop">
+            <summary>
+            Occurs when the client requests access to the desktop.
+            It may request exclusive or shared access -- this event will relay that information.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.Connected">
+            <summary>
+            Occurs when the VNC client has successfully connected to the server.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.ConnectionFailed">
+            <summary>
+            Occurs when the VNC client has failed to connect to the server.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.Closed">
+            <summary>
+            Occurs when the VNC client is disconnected.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.FramebufferCapturing">
+             <summary>
+             Occurs when the framebuffer needs to be captured.
+             If you have not called <see cref="M:RemoteViewing.Vnc.Server.VncServerSession.SetFramebufferSource(RemoteViewing.Vnc.IVncFramebufferSource)"/>, alter the framebuffer
+             in response to this event.
+            
+             <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/> is held automatically while this event is raised.
+             </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdating">
+             <summary>
+             Occurs when the framebuffer needs to be updated.
+             If you do not set <see cref="P:System.ComponentModel.HandledEventArgs.Handled"/> on <see cref="T:RemoteViewing.Vnc.Server.FramebufferUpdatingEventArgs"/>,
+             <see cref="T:RemoteViewing.Vnc.Server.VncServerSession"/> will determine the updated regions itself.
+            
+             <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/> is held automatically while this event is raised.
+             </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdated">
+            <summary>
+            Occurs when the framebuffer has been updated.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.KeyChanged">
+            <summary>
+            Occurs when a key has been pressed or released.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.PointerChanged">
+            <summary>
+            Occurs on a mouse movement, button click, etc.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.Server.VncServerSession.RemoteClipboardChanged">
+            <summary>
+            Occurs when the clipboard changes on the remote client.
+            If you are implementing clipboard integration, use this to set the local clipboard.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.Server.VncServerSession"/> class.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.Close">
+            <summary>
+            Closes the connection with the remote client.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.Connect(System.IO.Stream,RemoteViewing.Vnc.Server.VncServerSessionOptions)">
+            <summary>
+            Starts a session with a VNC client.
+            </summary>
+            <param name="stream">The stream containing the connection.</param>
+            <param name="options">Session options, if any.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.Bell">
+            <summary>
+            Tells the client to play a bell sound.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.SendLocalClipboardChange(System.String)">
+            <summary>
+            Notifies the client that the local clipboard has changed.
+            If you are implementing clipboard integration, use this to set the remote clipboard.
+            </summary>
+            <param name="data">The contents of the local clipboard.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.SetFramebufferSource(RemoteViewing.Vnc.IVncFramebufferSource)">
+            <summary>
+            Sets the framebuffer source.
+            </summary>
+            <param name="source">The framebuffer source, or <c>null</c> if you intend to handle the framebuffer manually.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferChanged">
+            <summary>
+            Notifies the framebuffer update thread to check for recent changes.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualBeginUpdate">
+             <summary>
+             Begins a manual framebuffer update.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualCopyRegion(RemoteViewing.Vnc.VncRectangle,System.Int32,System.Int32)">
+             <summary>
+             Queues an update corresponding to one region of the framebuffer being copied to another.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualInvalidateAll">
+             <summary>
+             Queues an update for the entire framebuffer.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualInvalidate(RemoteViewing.Vnc.VncRectangle)">
+             <summary>
+             Queues an update for the specified region.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+             <param name="region">The region to invalidate.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualInvalidate(RemoteViewing.Vnc.VncRectangle[])">
+             <summary>
+             Queues an update for each of the specified regions.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+             <param name="regions">The regions to invalidate.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.Server.VncServerSession.FramebufferManualEndUpdate">
+             <summary>
+             Completes a manual framebuffer update.
+            
+             Do not call this method without holding <see cref="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock"/>.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.ClientVersion">
+            <summary>
+            The protocol version of the client.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.Framebuffer">
+            <summary>
+            The framebuffer for the VNC session.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequest">
+            <summary>
+            Information about the client's most recent framebuffer update request.
+            This may be <c>null</c> if the client has no framebuffer request queued.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.FramebufferUpdateRequestLock">
+            <summary>
+            Lock this before performing any framebuffer updates.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.IsConnected">
+            <summary>
+            <c>true</c> if the server is connected to a client.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.MaxUpdateRate">
+             <summary>
+             The max rate to send framebuffer updates at, in frames per second.
+            
+             The default is 15.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSession.UserData">
+            <summary>
+            Store anything you want here.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.Server.VncServerSessionOptions">
+            <summary>
+            Specifies options for interacting with a VNC client.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.Server.VncServerSessionOptions.AuthenticationMethod">
+            <summary>
+            The desired authentication method.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncClient">
+            <summary>
+            Connects to a remote VNC server and interacts with it.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.Bell">
+            <summary>
+            Occurs when a bell occurs on the remote server.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.Connected">
+            <summary>
+            Occurs when the VNC client has successfully connected to the remote server.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.ConnectionFailed">
+            <summary>
+            Occurs when the VNC client has failed to connect to the server.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.Closed">
+            <summary>
+            Occurs when the VNC client is disconnected.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.Reconnecting">
+            <summary>
+            Occurs when the VNC client is attempting to reconnect.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.ReconnectFailed">
+            <summary>
+            Occurs when the VNC client has given up reconnecting after reaching the maximum attempts.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.FramebufferChanged">
+            <summary>
+            Occurs when the framebuffer changes.
+            </summary>
+        </member>
+        <member name="E:RemoteViewing.Vnc.VncClient.RemoteClipboardChanged">
+            <summary>
+            Occurs when the clipboard changes on the remote server.
+            If you are implementing clipboard integration, use this to set the local clipboard.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncClient"/> class.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.Close">
+            <summary>
+            Closes the connection with the remote server.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.StopReconnecting">
+            <summary>
+            Stops any ongoing reconnection attempts.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.IsReconnecting">
+            <summary>
+            Gets a value indicating whether the client is currently attempting to reconnect.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.Connect(System.String,System.Int32,RemoteViewing.Vnc.VncClientConnectOptions)">
+            <summary>
+            Connects to a VNC server with the specified hostname and port.
+            </summary>
+            <param name="hostname">The name of the host to connect to.</param>
+            <param name="port">The port to connect on. 5900 is the usual for VNC.</param>
+            <param name="options">Connection options, if any. You can specify a password here.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.Connect(System.IO.Stream,RemoteViewing.Vnc.VncClientConnectOptions)">
+            <summary>
+            Connects to a VNC server.
+            </summary>
+            <param name="stream">The stream containing the connection.</param>
+            <param name="options">Connection options, if any. You can specify a password here.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.SendLocalClipboardChange(System.String)">
+            <summary>
+            Notifies the server that the local clipboard has changed.
+            If you are implementing clipboard integration, use this to set the remote clipboard.
+            </summary>
+            <param name="data">The contents of the local clipboard.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.SendKeyEvent(System.Int32,System.Boolean)">
+            <summary>
+            Sends a key event to the VNC server to indicate a key has been pressed or released.
+            </summary>
+            <param name="keysym">The X11 keysym of the key. For many keys this is the ASCII value.</param>
+            <param name="pressed"><c>true</c> for a key press event, or <c>false</c> for a key release event.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.SendPointerEvent(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Sends a pointer event to the VNC server to indicate mouse motion, a button click, etc.
+            </summary>
+            <param name="x">The X coordinate of the mouse.</param>
+            <param name="y">The Y coordinate of the mouse.</param>
+            <param name="pressedButtons">
+                A bit mask of pressed mouse buttons, in X11 convention: 1 is left, 2 is middle, and 4 is right.
+                Mouse wheel scrolling is treated as a button event: 8 for up and 16 for down.
+            </param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.Framebuffer">
+            <summary>
+            The framebuffer for the VNC session.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.IsConnected">
+            <summary>
+            <c>true</c> if the client is connected to a server.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.MaxUpdateRate">
+             <summary>
+             The max rate to request framebuffer updates at, in frames per second.
+            
+             The default is 15.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.ServerVersion">
+            <summary>
+            The protocol version of the server.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClient.UserData">
+            <summary>
+            Store anything you want here.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClient.CompactZlibStream">
+            <summary>
+            Compacts the zlib memory stream by removing already-consumed data from the beginning.
+            This prevents unbounded memory growth while preserving unconsumed data.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.PasswordRequiredCallback">
+            <summary>
+            Called when a password is required and <see cref="P:RemoteViewing.Vnc.VncClientConnectOptions.Password"/> is <c>null</c>.
+            </summary>
+            <param name="client">The client needing a password.</param>
+            <returns>The password, or <c>null</c> to not supply one.</returns>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncClientConnectOptions">
+            <summary>
+            Specifies options for connecting to a VNC server.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncClientConnectOptions.DefaultReconnectDelay">
+            <summary>
+            The default delay between reconnection attempts in milliseconds.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncClientConnectOptions.DefaultMaxReconnectAttempts">
+            <summary>
+            The default maximum number of reconnection attempts.
+            Use -1 for unlimited attempts.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncClientConnectOptions.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncClientConnectOptions"/> class.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.Password">
+             <summary>
+             The password to authenticate with, if the server requires one.
+            
+             If this is <c>null</c> and a password is required, the connection will fail.
+             <c>null</c> is different from a zero-character password.
+            
+             Only the first eight characters of a password are meaningful in
+             traditional VNC authentication.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.PasswordRequiredCallback">
+            <summary>
+            Called when a password is required and <see cref="P:RemoteViewing.Vnc.VncClientConnectOptions.Password"/> is <c>null</c>.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.ShareDesktop">
+             <summary>
+             <c>true</c> to share the desktop with any currently-connected clients.
+             <c>false</c> to get exclusive access to the desktop.
+            
+             This is set to <c>true</c> by default.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.AutoReconnect">
+             <summary>
+             <c>true</c> to automatically reconnect when the connection is lost.
+             <c>false</c> to not attempt reconnection.
+            
+             This is set to <c>false</c> by default.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.ReconnectDelay">
+             <summary>
+             The delay in milliseconds between reconnection attempts.
+            
+             This is set to 3000 (3 seconds) by default.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncClientConnectOptions.MaxReconnectAttempts">
+             <summary>
+             The maximum number of reconnection attempts.
+             Use -1 for unlimited attempts.
+            
+             This is set to -1 (unlimited) by default.
+             </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncException">
+            <summary>
+            This exception is thrown when there is a problem with the VNC client-server communication.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncException.#ctor">
+            <summary>
+            Initializes an instance of the <see cref="T:RemoteViewing.Vnc.VncException"/> class.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncException.#ctor(System.String,RemoteViewing.Vnc.VncFailureReason,System.Exception)">
+            <summary>
+            Initializes an instance of the <see cref="T:RemoteViewing.Vnc.VncException"/> class, with a reason specified.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="reason">The reason the exception was thrown.</param>
+            <param name="innerException">The exception that caused this exception to be thrown, or <c>null</c>.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncException.Reason">
+            <summary>
+            The reason the exception was thrown.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncFailureReason">
+            <summary>
+            Possible reasons a <see cref="T:RemoteViewing.Vnc.VncException"/> is thrown.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.Unknown">
+            <summary>
+            Unknown reason.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.WrongKindOfServer">
+            <summary>
+            The server isn't a VNC server.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.UnsupportedProtocolVersion">
+            <summary>
+            RemoteViewing can't speak the protocol versions this server offers.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.ServerOfferedNoAuthenticationMethods">
+            <summary>
+            The server offered no authentication methods. This could mean that VNC is temporarily disabled.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.NoSupportedAuthenticationMethods">
+            <summary>
+            The server offered no supported authentication methods.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.PasswordRequired">
+            <summary>
+            A password was required to authenticate but wasn't supplied.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.AuthenticationFailed">
+            <summary>
+            Authentication failed. This could mean you supplied an incorrect password.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.UnsupportedPixelFormat">
+            <summary>
+            The server specified a pixel format RemoteViewing doesn't support.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.NetworkError">
+            <summary>
+            A network error occured. The connection may have been lost.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.SanityCheckFailed">
+            <summary>
+            The server sent a value that seems unreasonable. This shouldn't happen in normal conditions.
+            </summary>
+        </member>
+        <member name="F:RemoteViewing.Vnc.VncFailureReason.UnrecognizedProtocolElement">
+            <summary>
+            The server sent an unrecognized protocol element. This shouldn't happen in normal conditions.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncFramebuffer">
+            <summary>
+            Stores pixel data for a VNC session.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncFramebuffer.#ctor(System.String,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncFramebuffer"/> class.
+            </summary>
+            <param name="name">The framebuffer name. Many VNC clients set their titlebar to this name.</param>
+            <param name="width">The framebuffer width.</param>
+            <param name="height">The framebuffer height.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncFramebuffer.SetPixel(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Sets the color of a single pixel.
+            </summary>
+            <param name="x">The X coordinate of the pixel.</param>
+            <param name="y">The Y coordinate of the pixel.</param>
+            <param name="color">The RGB color of the pixel.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncFramebuffer.GetPixels">
+            <summary>
+            Returns the values underlying this framebuffer.
+            </summary>
+            <returns>The framebuffer pixels.</returns>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncFramebuffer.Name">
+            <summary>
+            The framebuffer name. Many VNC clients set their titlebar to this name.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncFramebuffer.SyncRoot">
+             <summary>
+             The framebuffer synchronization object.
+            
+             Lock this before reading the framebuffer to avoid tearing artifacts.
+             </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncFramebuffer.Width">
+            <summary>
+            The framebuffer width.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncFramebuffer.Height">
+            <summary>
+            The framebuffer height.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncPixelFormat">
+            <summary>
+            Describes the low-level arrangement of a framebuffer pixel.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncPixelFormat"/> class,
+            with 8 bits each of red, green, and blue channels.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncPixelFormat"/> class.
+            </summary>
+            <param name="bitsPerPixel">The number of bits used to store a pixel. Currently, this must be 8, 16, or 32.</param>
+            <param name="bitDepth">The bit depth of the pixel. Currently, this must be 8, 16, 24, or 32.</param>
+            <param name="redBits">The number of bits used to represent red.</param>
+            <param name="redShift">The number of bits left the red value is shifted.</param>
+            <param name="greenBits">The number of bits used to represent green.</param>
+            <param name="greenShift">The number of bits left the green value is shifted.</param>
+            <param name="blueBits">The number of bits used to represent blue.</param>
+            <param name="blueShift">The number of bits left the blue value is shifted.</param>
+            <param name="isLittleEndian"><c>true</c> if the pixel is little-endian, or <c>false</c> if it is big-endian.</param>
+            <param name="isPalettized"><c>true</c> if the framebuffer stores palette indices, or <c>false</c> if it stores colors.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.Equals(System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.GetHashCode">
+            <inheritdoc />
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.Copy(System.Byte[],System.Int32,RemoteViewing.Vnc.VncPixelFormat,RemoteViewing.Vnc.VncRectangle,System.Byte[],System.Int32,RemoteViewing.Vnc.VncPixelFormat,System.Int32,System.Int32)">
+             <summary>
+             Copies pixels between two byte arrays. A format conversion is performed if necessary.
+            
+             Be sure to lock <see cref="P:RemoteViewing.Vnc.VncFramebuffer.SyncRoot"/> first to avoid tearing,
+             if the connection is active.
+             </summary>
+             <param name="source">A pointer to the upper-left corner of the source.</param>
+             <param name="sourceStride">The offset in the source between one Y coordinate and the next.</param>
+             <param name="sourceFormat">The source pixel format.</param>
+             <param name="sourceRectangle">The rectangle in the source to decode.</param>
+             <param name="target">A pointer to the upper-left corner of the target.</param>
+             <param name="targetStride">The offset in the target between one Y coordinate and the next.</param>
+             <param name="targetFormat">The target pixel format.</param>
+             <param name="targetX">The X coordinate in the target that the leftmost pixel should be placed into.</param>
+             <param name="targetY">The Y coordinate in the target that the topmost pixel should be placed into.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncPixelFormat.Copy(System.IntPtr,System.Int32,RemoteViewing.Vnc.VncPixelFormat,RemoteViewing.Vnc.VncRectangle,System.IntPtr,System.Int32,RemoteViewing.Vnc.VncPixelFormat,System.Int32,System.Int32)">
+             <summary>
+             Copies pixels. A format conversion is performed if necessary.
+            
+             Be sure to lock <see cref="P:RemoteViewing.Vnc.VncFramebuffer.SyncRoot"/> first to avoid tearing,
+             if the connection is active.
+             </summary>
+             <param name="source">A pointer to the upper-left corner of the source.</param>
+             <param name="sourceStride">The offset in the source between one Y coordinate and the next.</param>
+             <param name="sourceFormat">The source pixel format.</param>
+             <param name="sourceRectangle">The rectangle in the source to decode.</param>
+             <param name="target">A pointer to the upper-left corner of the target.</param>
+             <param name="targetStride">The offset in the target between one Y coordinate and the next.</param>
+             <param name="targetFormat">The target pixel format.</param>
+             <param name="targetX">The X coordinate in the target that the leftmost pixel should be placed into.</param>
+             <param name="targetY">The Y coordinate in the target that the topmost pixel should be placed into.</param>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.BitsPerPixel">
+            <summary>
+            The number of bits used to store a pixel.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.BytesPerPixel">
+            <summary>
+            The number of bytes used to store a pixel.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.BitDepth">
+            <summary>
+            The bit depth of the pixel.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.RedBits">
+            <summary>
+            The number of bits used to represent red.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.RedShift">
+            <summary>
+            The number of bits left the red value is shifted.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.GreenBits">
+            <summary>
+            The number of bits used to represent green.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.GreenShift">
+            <summary>
+            The number of bits left the green value is shifted.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.BlueBits">
+            <summary>
+            The number of bits used to represent blue.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.BlueShift">
+            <summary>
+            The number of bits left the blue value is shifted.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.IsLittleEndian">
+            <summary>
+            <c>true</c> if the pixel is little-endian, or <c>false</c> if it is big-endian.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncPixelFormat.IsPalettized">
+            <summary>
+            <c>true</c> if the framebuffer stores palette indices, or <c>false</c> if it stores colors.
+            </summary>
+        </member>
+        <member name="T:RemoteViewing.Vnc.VncRectangle">
+            <summary>
+            Bounds the changed pixels of a framebuffer.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RemoteViewing.Vnc.VncRectangle"/> structure.
+            </summary>
+            <param name="x">The X coordinate of the leftmost changed pixel.</param>
+            <param name="y">The Y coordinate of the topmost changed pixel.</param>
+            <param name="width">The width of the changed region.</param>
+            <param name="height">The height of the changed region.</param>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.Equals(System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.Equals(RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Compares the rectangle with another rectangle for equality.
+            </summary>
+            <param name="other">The other rectangle.</param>
+            <returns><c>true</c> if the rectangles are equal.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.GetHashCode">
+            <inheritdoc />
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.ToString">
+            <inheritdoc />
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.Area">
+            <summary>
+            The number of pixels.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.X">
+            <summary>
+            The X coordinate of the leftmost changed pixel.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.Y">
+            <summary>
+            The Y coordinate of the topmost changed pixel.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.Width">
+            <summary>
+            The width of the changed region.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.Height">
+            <summary>
+            The height of the changed region.
+            </summary>
+        </member>
+        <member name="P:RemoteViewing.Vnc.VncRectangle.IsEmpty">
+            <summary>
+            <c>true</c> if the region contains no pixels.
+            </summary>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.Intersect(RemoteViewing.Vnc.VncRectangle,RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Intersects two rectangles.
+            </summary>
+            <param name="rect1">The first rectangle.</param>
+            <param name="rect2">The second rectangle.</param>
+            <returns>The intersection of the two.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.Union(RemoteViewing.Vnc.VncRectangle,RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Finds a region that contains both rectangles.
+            </summary>
+            <param name="rect1">The first rectangle.</param>
+            <param name="rect2">The second rectangle.</param>
+            <returns>The union of the two.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.op_Equality(RemoteViewing.Vnc.VncRectangle,RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Compares two rectangles for equality.
+            </summary>
+            <param name="rect1">The first rectangle.</param>
+            <param name="rect2">The second rectangle.</param>
+            <returns><c>true</c> if the rectangles are equal.</returns>
+        </member>
+        <member name="M:RemoteViewing.Vnc.VncRectangle.op_Inequality(RemoteViewing.Vnc.VncRectangle,RemoteViewing.Vnc.VncRectangle)">
+            <summary>
+            Compares two rectangles for inequality.
+            </summary>
+            <param name="rect1">The first rectangle.</param>
+            <param name="rect2">The second rectangle.</param>
+            <returns><c>true</c> if the rectangles are not equal.</returns>
+        </member>
+    </members>
+</doc>

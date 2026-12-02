@@ -20,4 +20,4 @@ qemu-system-x86_64 \
     -enable-kvm \
     -drive file="$VM_DISK",format=qcow2 \
     -nic user,hostfwd=tcp:127.0.0.1:2222-:22 \
-    -vnc 127.0.0.1:0
+    -vnc 127.0.0.1:0 \
