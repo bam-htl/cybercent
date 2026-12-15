@@ -2,7 +2,7 @@ using UnityEngine;
 using RemoteViewing.Vnc;
 using System.Threading.Tasks;
 using UnityEngine.InputSystem;
-using Unity.VisualScripting;
+
 //https://github.com/lemutec/RemoteViewing/blob/vine/RemoteViewing/Vnc/VncFramebuffer.cs
 public class VNCTest : MonoBehaviour
 {
@@ -61,7 +61,7 @@ public class VNCTest : MonoBehaviour
         }
     }
 
-    private Color DecodePixel(int pixel)
+    private Color32 DecodePixel(int pixel)
     {
         Color pColor = new Color();
         pColor.r = ((pixel >> 16) & 0xFF) / 255f;
