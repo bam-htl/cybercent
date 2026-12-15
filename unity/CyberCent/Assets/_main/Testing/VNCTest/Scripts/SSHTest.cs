@@ -17,6 +17,19 @@ public class SSHTest : MonoBehaviour
 
     public static SshClient Client { get; private set; }
 
+    public static async Task<string> RunCommand(string command)
+    {
+        return await Task.Run(() =>
+        {
+            if (Client == null || !Client.IsConnected)
+            {
+                throw new Exception("No connection");
+            }
+            using var result = Client.RunCommand(command);
+            return result.Result;
+        });
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -42,7 +55,7 @@ public class SSHTest : MonoBehaviour
                         password
                     );
                     Client.Connect();
-                    var command = Client.RunCommand("whoami");
+                    var command = RunCommand("whoami");
                     string output = command.Result;
                     return output;
                 }
