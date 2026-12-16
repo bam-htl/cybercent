@@ -44,7 +44,6 @@ public class VNCTest : MonoBehaviour
 
     void Update()
     {
-        int input;
         foreach (var key in Keyboard.current.allKeys)
         {
             int keySym = ToKeySym(key.keyCode);
@@ -60,17 +59,6 @@ public class VNCTest : MonoBehaviour
             }
         }
     }
-
-    private Color32 DecodePixel(int pixel)
-    {
-        Color pColor = new Color();
-        pColor.r = ((pixel >> 16) & 0xFF) / 255f;
-        pColor.g = ((pixel >> 8) & 0xFF) / 255f;
-        pColor.b = ((pixel) & 0xFF) / 255f;
-        pColor.a = 1f;
-        return pColor;
-    }
-
     private int ToKeySym(Key key)
     {
         return key switch
