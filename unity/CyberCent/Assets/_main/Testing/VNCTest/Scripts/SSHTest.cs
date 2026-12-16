@@ -1,10 +1,9 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using Renci.SshNet;
 using System.Threading.Tasks;
-using UnityEditor.PackageManager;
-using Org.BouncyCastle.Crypto;
 using System;
+using System.Collections.Generic;
+using NUnit.Framework.Interfaces;
 
 public class SSHTest : MonoBehaviour
 {
@@ -21,13 +20,27 @@ public class SSHTest : MonoBehaviour
     {
         return await Task.Run(() =>
         {
-            if (Client == null || !Client.IsConnected)
+            if(Client == null || !Client.IsConnected)
             {
                 throw new Exception("No connection");
             }
             using var result = Client.RunCommand(command);
+            if (result.ExitStatus != 0)
+            {
+                throw new Exception($"SSH: Command failed: {result.Error}");
+            }
             return result.Result;
         });
+    }
+
+    public static async Task<List<string>> RunCommands(List<string> commands)
+    {
+        List<string> result = new List<string>();
+        foreach (var command in commands)
+        {
+            result.Add(await RunCommand(command));
+        }
+        return result;
     }
 
     void Awake()
@@ -46,7 +59,7 @@ public class SSHTest : MonoBehaviour
     {
         try
         {
-            string result = await Task.Run(() =>
+            await Task.Run(async () =>
                 {
                     Client = new SshClient(
                         host,
@@ -56,11 +69,8 @@ public class SSHTest : MonoBehaviour
                     );
                     Client.Connect();
                     var command = RunCommand("whoami");
-                    string output = command.Result;
-                    return output;
                 }
             );
-            Debug.Log(result);
         }
         catch (Exception e)
         {
