@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "test",
+    "maps": [
+        {
+            "name": "ServerRoom_MainMonitor",
+            "id": "75e9ffe2-d71a-445c-9110-7b53917bb339",
+            "actions": [
+                {
+                    "name": "Input",
+                    "type": "Value",
+                    "id": "83ac786f-f995-4d2c-af10-b52246eb3573",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a8397a8c-21c3-478f-8d00-f99c67d8ddfd",
+                    "path": "<Keyboard>/anyKey",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Input",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
